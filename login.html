@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConstruTech - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-box">
+        <div class="login-header">
+            <h1>🏗️ ConstruTech</h1>
+            <p>Acesso ao Sistema de Almoxarifado</p>
+        </div>
+        
+        <form id="formLogin" class="formulario">
+            <div class="form-group">
+                <input type="text" id="usuario" placeholder="Usuário (admin)" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" id="senha" placeholder="Senha (123)" required>
+            </div>
+            
+            <button type="submit" class="btn-submit btn-login">Entrar</button>
+        </form>
+        
+        <p id="erro" class="mensagem-erro" style="display: none;">❌ Usuário ou senha incorretos!</p>
+    </div>
+
+    <script>
+        // Lógica de Autenticação
+        document.getElementById('formLogin').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita que a página recarregue
+
+            const user = document.getElementById('usuario').value;
+            const pass = document.getElementById('senha').value;
+
+            // Verificação simples (Mocada)
+            if (user === 'admin' && pass === '123') {
+                // Se correto, vai para a página inicial (Dashboard)
+                window.location.href = 'dashboard.html';
+            } else {
+                // Se errado, mostra a mensagem de erro animada
+                const erro = document.getElementById('erro');
+                erro.style.display = 'block';
+                
+                // Limpa o campo de senha para o usuário tentar de novo
+                document.getElementById('senha').value = '';
+            }
+        });
+    </script>
+</body>
+</html>

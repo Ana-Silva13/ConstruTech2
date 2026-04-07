@@ -1,0 +1,238 @@
+   body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f4f4f9; margin: 0; }
+        .login-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        input { display: block; width: 100%; margin: 10px 0; padding: 10px; box-sizing: border-box; }
+        button { background: #0056b3; color: white; border: none; padding: 10px 20px; cursor: pointer; width: 100%; border-radius: 4px; }
+
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f9; }
+        header { background: #0056b3; color: white; padding: 20px; text-align: center; }
+        .container { padding: 40px; text-align: center; }
+        .menu-btn { display: inline-block; background: #28a745; color: white; text-decoration: none; padding: 15px 30px; margin: 10px; border-radius: 5px; font-size: 18px; }
+        .menu-btn:hover { background: #218838; }
+
+          body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .form-box { background: white; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input, select { display: block; width: 100%; margin: 10px 0 20px 0; padding: 8px; box-sizing: border-box; }
+        button { background: #0056b3; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 4px; }
+
+             body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #0056b3; color: white; }
+        .btn-ctrl { cursor: pointer; padding: 5px 10px; font-weight: bold; border: none; border-radius: 4px; margin: 0 2px; }
+        .btn-add { background: #28a745; color: white; }
+        .btn-sub { background: #dc3545; color: white; }
+        /* Classe CSS de inteligência DOM para alerta */
+        .alerta-estoque { color: red; font-weight: bold; }
+
+        /* ==========================================
+   ESTILOS DO CABEÇALHO
+   ========================================== */
+
+.header-construtech {
+    background-color: #0056b3;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header-logo {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Estilo padrão para os links de navegação */
+.nav-link {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: opacity 0.3s ease; /* Transição suave para o hover */
+}
+
+/* Efeito ao passar o mouse por cima dos links */
+.nav-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Estilo específico para o botão de "Sair" */
+.btn-sair {
+    color: #ffb3b3;
+    margin-left: 30px;
+}
+
+.btn-sair:hover {
+    color: #ff6666; /* Fica um pouco mais vermelho ao passar o mouse */
+}
+
+/* Variáveis de Cores (Identidade Visual da ConstruTech) */
+:root {
+    --primary-color: #0056b3;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+    --warning-bg: #fce4e4;
+    --card-bg: #ffffff;
+    --hover-bg: #e9ecef;
+}
+
+/* =========================================
+   Estilos Gerais (Aplicado a todas as páginas)
+   ========================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* =========================================
+   Cabeçalho de Navegação (Menu Superior)
+   ========================================= */
+.header-construtech {
+    background-color: var(--primary-color);
+    width: 100%;
+    padding: 15px 40px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-logo {
+    margin: 0;
+    color: white;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.btn-sair {
+    background-color: var(--danger-color);
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.btn-sair:hover {
+    background-color: #c82333;
+}
+
+/* =========================================
+   Container Principal (Caixa Branca Central)
+   ========================================= */
+.container {
+    background-color: var(--card-bg);
+    max-width: 800px;
+    width: 90%;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.8rem;
+}
+
+p {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   Grid de Botões (Cartões do Dashboard)
+   ========================================= */
+.menu-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.menu-btn {
+    background-color: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.menu-btn .icone {
+    font-size: 3rem;
+}
+
+.menu-btn .texto {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.menu-btn:hover {
+    border-color: var(--primary-color);
+    background-color: #f0f7ff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 86, 179, 0.1);
+}
+
+/* =========================================
+   Responsividade (Telas Menores / Celular)
+   ========================================= */
+@media (max-width: 768px) {
+    .header-construtech {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .menu-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}

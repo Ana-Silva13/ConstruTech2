@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>ConstruTech - Gestão</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.html">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>📦 Gestão de Estoque</h2>
+            <a href="dashboard.html" class="btn-voltar">← Voltar ao Dashboard</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Aplicação</th>
+                    <th>Qtd</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaCorpo">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Função apenas para popular o localStorage na primeira vez (Dados de Exemplo)
+        function inicializarDadosTeste() {
+            if (!localStorage.getItem('estoque')) {
+                const dadosExemplo = [
+                    { nome: "Cimento CP II 50kg", categoria: "Material Básico", aplicacao: "Fundação/Alvenaria", quantidade: 42, unidade: "sc" },
+                    { nome: "Tijolo Baiano 8 Furos", categoria: "Material Básico", aplicacao: "Alvenaria", quantidade: 1500, unidade: "un" },
+                    { nome: "Tinta Acrílica Branca 18L", categoria: "Acabamento", aplicacao: "Pintura Interna", quantidade: 3, unidade: "lt" },
+                    { nome: "Argamassa ACIII 20kg", categoria: "Acabamento", aplicacao: "Assentamento", quantidade: 12, unidade: "sc" }
+                ];
+                localStorage.setItem('estoque', JSON.stringify(dadosExemplo));
+            }
+        }
+
+        // Função para ler os dados e desenhar a tabela
+        function carregarTabela() {
+            let produtos = JSON.parse(localStorage.getItem('estoque')) || [];
+            let tbody = document.getElementById('tabelaCorpo');
+            tbody.innerHTML = ''; // Limpa a tabela antes de desenhar
+
+            if (produtos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Nenhum produto cadastrado no momento.</td></tr>';
+                return;
+            }
+
+            produtos.forEach((produto, index) => {
+                // Inteligência DOM: verifica se a quantidade é menor que 5
+                let classeAlerta = produto.quantidade < 5 ? 'alerta-estoque' : '';
+                // Prevenção caso 'unidade' não exista no objeto original do usuário
+                let unidade = produto.unidade ? produto.unidade : ''; 
+
+                // Cria a linha da tabela
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${produto.nome}</strong></td>
+                    <td>${produto.categoria}</td>
+                    <td>${produto.aplicacao}</td>
+                    <td><span class="${classeAlerta}">${produto.quantidade} ${unidade}</span></td>
+                    <td class="acoes">
+                        <button class="btn-ctrl btn-add" onclick="alterarQtd(${index}, 1)" title="Adicionar"> 
+                            + Entrada 
+                        </button>
+                        <button class="btn-ctrl btn-sub" onclick="alterarQtd(${index}, -1)" title="Remover"> 
+                            - Saída 
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Função chamada pelos botões de Entrada e Saída
+        function alterarQtd(index, valor) {
+            let produtos = JSON.parse(localStorage.getItem('estoque')) || [];
+            
+            // Altera a quantidade
+            produtos[index].quantidade += valor;
+
+            // Impede que fique com estoque negativo
+            if (produtos[index].quantidade < 0) {
+                produtos[index].quantidade = 0;
+            }
+
+            // Salva no banco e recarrega a tabela
+            localStorage.setItem('estoque', JSON.stringify(produtos));
+            carregarTabela();
+        }
+
+        // Injeta dados de teste se estiver vazio e executa a função principal
+        inicializarDadosTeste();
+        carregarTabela();
+    </script>
+</body>
+</html>

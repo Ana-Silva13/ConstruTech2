@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConstruTech - Cadastro de Produto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header-construtech">
+        <h1 class="header-logo">🏗️ ConstruTech</h1>
+        <nav>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="cadastro.html" class="nav-link">Cadastrar Produto</a>
+            <a href="gestao.html" class="nav-link">Gestão de Estoque</a>
+            <a href="index.html" class="nav-link btn-sair">Sair</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Cadastro de Produto</h2>
+        <p>Preencha os dados abaixo para adicionar um novo item ao estoque.</p>
+
+        <form id="formCadastro" class="formulario">
+            <div class="form-group">
+                <label for="nome">Nome do Produto:</label>
+                <input type="text" id="nome" placeholder="Ex: Cimento CP II 50kg" required>
+            </div>
+
+            <div class="form-linha">
+                <div class="form-group">
+                    <label for="categoria">Categoria:</label>
+                    <select id="categoria" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Material Básico">Material Básico</option>
+                        <option value="Tinta">Tinta</option>
+                        <option value="Acabamento">Acabamento</option>
+                        <option value="Ferramentas">Ferramentas</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="aplicacao">Aplicação:</label>
+                    <select id="aplicacao" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Fundação">Fundação</option>
+                        <option value="Estrutura">Estrutura</option>
+                        <option value="Alvenaria">Alvenaria</option>
+                        <option value="Acabamento">Acabamento</option>
+                        <option value="Pintura Interna">Pintura Interna</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-linha">
+                <div class="form-group">
+                    <label for="quantidade">Quantidade Inicial:</label>
+                    <input type="number" id="quantidade" required min="0" placeholder="Ex: 50">
+                </div>
+
+                <div class="form-group">
+                    <label for="unidade">Unidade de Medida:</label>
+                    <select id="unidade" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="kg">Quilograma (kg)</option>
+                        <option value="lt">Litro (L)</option>
+                        <option value="un">Unidade (un)</option>
+                        <option value="sc">Saco (sc)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="validade">Data de Validade:</label>
+                    <input type="date" id="validade">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Salvar Produto no Estoque</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('formCadastro').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Resgata o Array existente no navegador ou cria um vazio
+            let produtos = JSON.parse(localStorage.getItem('estoque')) || [];
+
+            // Cria o objeto com os dados do formulário
+            const novoProduto = {
+                nome: document.getElementById('nome').value,
+                categoria: document.getElementById('categoria').value,
+                unidade: document.getElementById('unidade').value,
+                quantidade: parseInt(document.getElementById('quantidade').value),
+                validade: document.getElementById('validade').value,
+                aplicacao: document.getElementById('aplicacao').value
+            };
+
+            // Adiciona ao Array
+            produtos.push(novoProduto);
+
+            // Salva de volta no armazenamento do navegador
+            localStorage.setItem('estoque', JSON.stringify(produtos));
+
+            alert('✅ Produto cadastrado com sucesso!');
+            document.getElementById('formCadastro').reset(); // Limpa os campos
+            
+            // Opcional: Redireciona para a gestão de estoque logo após cadastrar
+            // window.location.href = "gestao.html";
+        });
+    </script>
+</body>
+</html>
